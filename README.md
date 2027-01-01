@@ -4,9 +4,9 @@ A fast, zero-dependency **Manifest V3** browser extension for **Microsoft Edge**
 
 ## Preview
 
-![IMDb Ratings for Netflix preview](assets/netflix-preview.jpg)
+![IMDb Ratings for Netflix v2.3.0 preview showing Friends hero billboard with IMDb 8.8 (1.2M) and browse cards with ratings and vote counts](assets/netflix-preview.jpg)
 
-> *In `v2.3.0+`, badges also appear on the hero billboard, inside **More Like This** modals, and include total vote counts (e.g. `IMDb 8.2 (270.2K)`).*
+> *Live preview showing `v2.3.0`: IMDb rating + total vote count on the hero billboard, Top 10 cards, and browse rows (also supported inside **More Like This** modals).*
 
 ## Features
 
