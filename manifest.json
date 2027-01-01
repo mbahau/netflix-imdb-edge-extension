@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "IMDb Ratings for Netflix",
   "short_name": "Netflix IMDb",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Displays accurate IMDb ratings directly on Netflix using IMDb's official daily dataset, with optional OMDb API enrichment.",
   "minimum_chrome_version": "102",
   "permissions": [

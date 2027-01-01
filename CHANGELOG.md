@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.3.0] - 2027-01-02
+
+### Added
+- Displays total IMDb vote count alongside ratings on all surfaces (e.g., `IMDb 8.2 (270.2K)`), styled cleanly with `.nimdb-votes`.
+- Added **Show total votes** toggle in the extension popup (enabled by default).
+- Added shared `formatVoteCount()` helper in `lib/title-utils.js` supporting raw numbers, OMDb comma-separated strings (e.g. `"2,500,000"` → `"2.5M"`), and preformatted counts.
+
 ## [2.2.0] - 2027-01-02
 
 ### Added

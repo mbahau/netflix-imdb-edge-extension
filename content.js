@@ -11,6 +11,7 @@
     showOnCards: true,
     showOnModals: true,
     showOnBillboard: true,
+    showVotes: true,
     showRottenTomatoes: true,
     highlightHighRated: true,
     minRatingHighlight: 8.0,
@@ -106,7 +107,17 @@
     el.appendChild(tag);
     el.appendChild(score);
 
-    if (settings.showRottenTomatoes && info.rottenTomatoes && surface !== 'card') {
+    if (settings.showVotes) {
+      const formattedVotes = NetflixImdbTitleUtils.formatVoteCount(info.votesRaw || info.votes);
+      if (formattedVotes) {
+        const votesEl = document.createElement('span');
+        votesEl.className = 'nimdb-votes';
+        votesEl.textContent = `(${formattedVotes})`;
+        el.appendChild(votesEl);
+      }
+    }
+
+    if (settings.showRottenTomatoes && info.rottenTomatoes && surface !== 'card' && surface !== 'mlt') {
       const rt = document.createElement('span');
       rt.className = 'nimdb-rt';
       rt.textContent = `🍅 ${info.rottenTomatoes}`;

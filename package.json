@@ -1,6 +1,6 @@
 {
   "name": "netflix-imdb-edge-extension",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Zero-dependency Manifest V3 extension for Microsoft Edge and Chromium browsers showing accurate IMDb ratings on Netflix using IMDb's official daily dataset.",
   "license": "MIT",

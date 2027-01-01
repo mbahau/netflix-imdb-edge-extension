@@ -48,6 +48,13 @@ a.nimdb-badge:hover {
   font-weight: 800;
 }
 
+.nimdb-votes {
+  color: #d0d0d0;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
 .nimdb-rt {
   color: #e5e5e5;
   font-size: 10px;
@@ -112,6 +119,11 @@ a.nimdb-badge:hover {
   font-size: 10px;
 }
 
+.nimdb-surface-card .nimdb-votes,
+.nimdb-surface-mlt .nimdb-votes {
+  font-size: 8.5px;
+}
+
 /* More Like This cards inside detail modal: top-left avoids Netflix's top-right duration label */
 .nimdb-surface-mlt {
   position: absolute;
@@ -156,4 +168,8 @@ a.nimdb-badge:hover {
 
 .nimdb-surface-billboard .nimdb-score {
   font-size: 13px;
+}
+
+.nimdb-surface-billboard .nimdb-votes {
+  font-size: 11px;
 }

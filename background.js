@@ -11,6 +11,7 @@ const DEFAULT_SETTINGS = {
   showOnCards: true,
   showOnModals: true,
   showOnBillboard: true,
+  showVotes: true,
   showRottenTomatoes: true,
   highlightHighRated: true,
   minRatingHighlight: 8.0,
@@ -61,6 +62,7 @@ function sanitizeSettings(raw) {
     showOnCards: typeof src.showOnCards === 'boolean' ? src.showOnCards : DEFAULT_SETTINGS.showOnCards,
     showOnModals: typeof src.showOnModals === 'boolean' ? src.showOnModals : DEFAULT_SETTINGS.showOnModals,
     showOnBillboard: typeof src.showOnBillboard === 'boolean' ? src.showOnBillboard : DEFAULT_SETTINGS.showOnBillboard,
+    showVotes: typeof src.showVotes === 'boolean' ? src.showVotes : DEFAULT_SETTINGS.showVotes,
     showRottenTomatoes:
       typeof src.showRottenTomatoes === 'boolean' ? src.showRottenTomatoes : DEFAULT_SETTINGS.showRottenTomatoes,
     highlightHighRated:

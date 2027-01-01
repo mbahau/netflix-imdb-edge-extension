@@ -63,3 +63,15 @@ test('formatRating and getRatingTier handle edge values', () => {
   assert.equal(utils.getRatingTier(5.4), 'low');
   assert.equal(utils.getRatingTier('N/A'), 'none');
 });
+
+test('formatVoteCount handles numbers, OMDb comma strings, preformatted values, and invalid inputs', () => {
+  assert.equal(utils.formatVoteCount(4284), '4.3K');
+  assert.equal(utils.formatVoteCount(270229), '270.2K');
+  assert.equal(utils.formatVoteCount(2500000), '2.5M');
+  assert.equal(utils.formatVoteCount('2,500,000'), '2.5M');
+  assert.equal(utils.formatVoteCount('4.3k'), '4.3K');
+  assert.equal(utils.formatVoteCount(420), '420');
+  assert.equal(utils.formatVoteCount(0), null);
+  assert.equal(utils.formatVoteCount('N/A'), null);
+  assert.equal(utils.formatVoteCount(null), null);
+});

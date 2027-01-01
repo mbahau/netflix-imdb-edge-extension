@@ -6,6 +6,7 @@ const CHECKBOX_IDS = [
   'showOnCards',
   'showOnModals',
   'showOnBillboard',
+  'showVotes',
   'showRottenTomatoes',
   'highlightHighRated',
   'hideUnratedBadge'
