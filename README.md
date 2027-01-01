@@ -2,6 +2,12 @@
 
 A fast, zero-dependency **Manifest V3** browser extension for **Microsoft Edge** (and Chrome/Brave/Arc) that displays accurate **official IMDb ratings** directly on Netflix — **no API key required**.
 
+## Preview
+
+![IMDb Ratings for Netflix preview](assets/netflix-preview.jpg)
+
+> *In `v2.3.0+`, badges also appear on the hero billboard, inside **More Like This** modals, and include total vote counts (e.g. `IMDb 8.2 (270.2K)`).*
+
 ## Features
 
 - **Official IMDb Daily Dataset** — Syncs `datasets.imdbws.com/title.ratings.tsv.gz` (~8.4 MB, ~1.75M titles, updated daily by IMDb) into compact sorted typed arrays in IndexedDB for sub-millisecond binary-search lookups.
