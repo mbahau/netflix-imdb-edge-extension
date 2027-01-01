@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Syntax check JavaScript files
+        run: |
+          node --check background.js
+          node --check content.js
+          node --check popup.js
+          node --check lib/title-utils.js
+          node --check lib/cache.js
+          node --check lib/imdb-dataset.js
+          node --check lib/rating-providers.js
+          node --check lib/dom-extractors.js
+
+      - name: Run automated tests
+        run: node --test tests/*.test.js
+
+      - name: Package extension ZIP
+        if: matrix.node-version == 22
+        run: python3 scripts/package.py
+
+      - name: Upload extension artifact
+        if: matrix.node-version == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: netflix-imdb-edge-extension
+          path: dist/*.zip

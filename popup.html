@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMDb Ratings for Netflix</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <span class="imdb-pill">IMDb</span>
+        <div>
+          <h1>Netflix Ratings</h1>
+          <p class="subtitle">Microsoft Edge Extension</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or disable extension">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card">
+      <div class="section-title">Display On</div>
+      <label class="toggle-row">
+        <span>Browse video cards</span>
+        <input type="checkbox" id="showOnCards" />
+      </label>
+      <label class="toggle-row">
+        <span>Hover previews &amp; detail modals</span>
+        <input type="checkbox" id="showOnModals" />
+      </label>
+      <label class="toggle-row">
+        <span>Hero billboard</span>
+        <input type="checkbox" id="showOnBillboard" />
+      </label>
+      <label class="toggle-row">
+        <span>Show Rotten Tomatoes (OMDb)</span>
+        <input type="checkbox" id="showRottenTomatoes" />
+      </label>
+      <label class="toggle-row">
+        <span>Highlight top-rated (≥ 8.0)</span>
+        <input type="checkbox" id="highlightHighRated" />
+      </label>
+      <label class="toggle-row">
+        <span>Hide unrated (N/A) badges</span>
+        <input type="checkbox" id="hideUnratedBadge" />
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Rating Source</div>
+      <select id="providerMode" class="input">
+        <option value="auto">Auto (OMDb key → Official IMDb → Cinemeta)</option>
+        <option value="imdb">Official IMDb (daily dataset, no key)</option>
+        <option value="omdb">OMDb API only (adds RT &amp; Metascore)</option>
+        <option value="cinemeta">Cinemeta fallback only</option>
+      </select>
+
+      <div class="footer-row">
+        <div class="cache-info">
+          <span class="cache-label">Official IMDb index</span>
+          <span id="datasetStatus" class="cache-value">Checking...</span>
+        </div>
+        <button id="syncDatasetBtn" type="button" class="btn btn-secondary">Sync</button>
+      </div>
+
+      <label class="field-label" for="omdbApiKey">
+        OMDb API Key <span class="hint">(optional, free 1,000/day)</span>
+      </label>
+      <div class="key-row">
+        <input type="password" id="omdbApiKey" class="input" placeholder="Paste OMDb API key" autocomplete="off" />
+        <button id="testKeyBtn" type="button" class="btn btn-secondary">Test</button>
+      </div>
+      <div id="keyStatus" class="status-text" role="status"></div>
+    </section>
+
+    <section class="card footer-card">
+      <div class="cache-info">
+        <span class="cache-label">Cached titles</span>
+        <span id="cacheStats" class="cache-value">Loading...</span>
+      </div>
+      <button id="clearCacheBtn" type="button" class="btn btn-danger">Clear Cache</button>
+    </section>
+
+    <div id="saveBanner" class="save-banner" role="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
